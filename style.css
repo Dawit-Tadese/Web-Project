@@ -1,19 +1,20 @@
 body {
   font-family: Arial, sans-serif;
-  background-color: #f2f2f2;
+  background-color: #e6f4f1;
   margin: 0;
+  color: #222;
 }
 
 header {
-  background-color: #1f3a5f;
+  background-color: #115e59;
   color: white;
   text-align: center;
   padding: 20px;
 }
 
 nav {
-  background-color: #14263f;
-  padding: 10px;
+  background-color: #0d9488;
+  padding: 12px;
   text-align: center;
 }
 
@@ -24,13 +25,23 @@ nav ul {
 }
 
 nav li {
-  display: inline;
-  margin: 0 10px;
+  display: inline-block;
+  margin: 4px;
 }
 
 nav a {
-  color: white;
+  display: block;
+  background-color: white;
+  color: #115e59;
   text-decoration: none;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  background-color: #0f3d3a;
+  color: white;
 }
 
 main {
@@ -40,42 +51,117 @@ main {
 
 img {
   max-width: 100%;
+  height: auto;
+}
+
+.products br {
+  display: none;
 }
 
 .product {
   display: inline-block;
-  width: 220px;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: 230px;
   background-color: white;
-  border: 1px solid gray;
+  border: 1px solid #7cc9bf;
+  border-radius: 6px;
   padding: 10px;
   margin: 10px;
 }
 
+.product:hover {
+  border-color: #115e59;
+}
+
 .price {
-  color: darkorange;
+  color: #115e59;
   font-weight: bold;
 }
 
 button {
-  background-color: darkorange;
-  color: white;
+  background-color: #e8920a;
+  font-size: 14px;
+  color: #222;
+  font-weight: bold;
   border: none;
-  padding: 8px 14px;
+  border-radius: 4px;
+  padding: 8px 16px;
+}
+
+.product button {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #c97a06;
+  cursor: pointer;
 }
 
 table {
   margin: 0 auto;
   border-collapse: collapse;
+  background-color: white;
 }
 
 th, td {
-  border: 1px solid gray;
-  padding: 8px;
+  border: 1px solid #7cc9bf;
+  padding: 8px 14px;
+}
+
+th {
+  background-color: #115e59;
+  color: white;
 }
 
 footer {
-  background-color: #1f3a5f;
+  background-color: #115e59;
   color: white;
   text-align: center;
   padding: 15px;
+}
+
+/* Next Page link on the home page */
+footer a[href="./next.html"] {
+  display: inline-block;
+  background-color: #e8920a;
+  color: #222;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 12px 36px;
+  border-radius: 4px;
+}
+
+footer a[href="./next.html"]:hover {
+  background-color: #c97a06;
+}
+
+
+section ul, section ol {
+  width: fit-content;
+  margin: 10px auto;
+  text-align: left;
+}
+
+
+form {
+  margin-bottom: 30px;
+}
+
+main nav {
+  margin-top: 30px;
+}
+
+
+footer a {
+  color: #c8ece6;
+}
+
+
+.product img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
 }
