@@ -1,25 +1,69 @@
-body {
-  font-family: Arial, sans-serif;
-  background-color: #e6f4f1;
-  margin: 0;
-  color: #222;
+
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap");
+
+
+* {
+  box-sizing: border-box;
 }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333333;
+  background-color: #e6f4f1;
+}
+
+h1, h2, h3 {
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+
+a:link {
+  color: #115e59;
+}
+
+a:visited {
+  color: #6b3fa0;
+}
+
+a:hover,
+a:focus {
+  color: #c97a06;
+}
+
+a:active {
+  color: #0f3d3a;
+}
+
 
 header {
   background-color: #115e59;
   color: white;
   text-align: center;
-  padding: 20px;
+  padding: 24px;
 }
 
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+
+
 nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background-color: #0d9488;
   padding: 12px;
   text-align: center;
 }
 
 nav ul {
-  list-style: none;
+  list-style-type: none;
   margin: 0;
   padding: 0;
 }
@@ -29,7 +73,8 @@ nav li {
   margin: 4px;
 }
 
-nav a {
+nav a:link,
+nav a:visited {
   display: block;
   background-color: white;
   color: #115e59;
@@ -39,13 +84,17 @@ nav a {
   border-radius: 4px;
 }
 
-nav a:hover {
+nav a:hover,
+nav a:focus {
   background-color: #0f3d3a;
   color: white;
 }
 
+
 main {
-  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
   text-align: center;
 }
 
@@ -54,6 +103,23 @@ img {
   height: auto;
 }
 
+main > img {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+main nav {
+  margin-top: 30px;
+}
+
+section ul,
+section ol {
+  width: fit-content;
+  margin: 10px auto;
+  text-align: left;
+}
+
+
 .products br {
   display: none;
 }
@@ -61,12 +127,12 @@ img {
 .product {
   display: inline-block;
   vertical-align: top;
-  box-sizing: border-box;
   width: 230px;
   background-color: white;
   border: 1px solid #7cc9bf;
-  border-radius: 6px;
-  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 12px;
   margin: 10px;
 }
 
@@ -74,19 +140,36 @@ img {
   border-color: #115e59;
 }
 
+.product img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+.product h2 {
+  font-size: 1.25rem;
+}
+
 .price {
   color: #115e59;
   font-weight: bold;
 }
 
+
 button {
   background-color: #e8920a;
-  font-size: 14px;
-  color: #222;
+  color: #222222;
+  font-size: 0.9rem;
   font-weight: bold;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 8px 16px;
+}
+
+button:hover,
+button:focus {
+  background-color: #c97a06;
+  cursor: pointer;
 }
 
 .product button {
@@ -94,20 +177,22 @@ button {
   width: 100%;
 }
 
-button:hover {
-  background-color: #c97a06;
-  cursor: pointer;
-}
 
 table {
-  margin: 0 auto;
+  width: 100%;
   border-collapse: collapse;
   background-color: white;
 }
 
-th, td {
-  border: 1px solid #7cc9bf;
-  padding: 8px 14px;
+caption {
+  font-weight: bold;
+  padding: 8px;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #7cc9bf;
 }
 
 th {
@@ -115,53 +200,75 @@ th {
   color: white;
 }
 
-footer {
-  background-color: #115e59;
-  color: white;
-  text-align: center;
-  padding: 15px;
+tr:nth-child(even) {
+  background-color: #eef8f6;
 }
 
-/* Next Page link on the home page */
-footer a[href="./next.html"] {
-  display: inline-block;
-  background-color: #e8920a;
-  color: #222;
-  font-size: 1.2rem;
-  font-weight: bold;
-  text-decoration: none;
-  padding: 12px 36px;
-  border-radius: 4px;
+tr:hover {
+  background-color: #d6efea;
 }
 
-footer a[href="./next.html"]:hover {
-  background-color: #c97a06;
-}
-
-
-section ul, section ol {
-  width: fit-content;
-  margin: 10px auto;
-  text-align: left;
-}
-
-
+/* ===== Forms ===== */
 form {
   margin-bottom: 30px;
 }
 
-main nav {
-  margin-top: 30px;
+label {
+  display: inline-block;
+  min-width: 90px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #7cc9bf;
+  border-radius: 6px;
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid #0d9488;
 }
 
 
-footer a {
+footer {
+  background-color: #115e59;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  margin-top: 24px;
+}
+
+footer a:link,
+footer a:visited {
   color: #c8ece6;
 }
 
+footer a:hover,
+footer a:focus {
+  color: white;
+}
 
-.product img {
-  width: 100%;
-  height: 220px;
-  object-fit: contain;
+
+footer a[href="./next.html"] {
+  display: inline-block;
+  background-color: #e8920a;
+  color: #222222;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 12px 36px;
+  border-radius: 6px;
+}
+
+footer a[href="./next.html"]:hover,
+footer a[href="./next.html"]:focus {
+  background-color: #c97a06;
+  color: #222222;
 }
