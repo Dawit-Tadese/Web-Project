@@ -3,6 +3,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap");
 
 
+:root {
+  --dark: #115e59;
+  --brand: #0d9488;
+  --deep: #0f3d3a;
+  --accent: #e8920a;
+  --accent-dark: #c97a06;
+  --border: #7cc9bf;
+  --bg: #e6f4f1;
+  --light: #c8ece6;
+  --radius: 12px;
+}
+
+
 * {
   box-sizing: border-box;
 }
@@ -13,7 +26,7 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: #333333;
-  background-color: #e6f4f1;
+  background-color: var(--bg);
 }
 
 h1, h2, h3 {
@@ -22,7 +35,7 @@ h1, h2, h3 {
 
 
 a:link {
-  color: #115e59;
+  color: var(--dark);
 }
 
 a:visited {
@@ -31,16 +44,16 @@ a:visited {
 
 a:hover,
 a:focus {
-  color: #c97a06;
+  color: var(--accent-dark);
 }
 
 a:active {
-  color: #0f3d3a;
+  color: var(--deep);
 }
 
 
 header {
-  background-color: #115e59;
+  background-color: var(--dark);
   color: white;
   text-align: center;
   padding: 24px;
@@ -48,8 +61,8 @@ header {
 
 header h1 {
   margin: 0;
-  font-size: 2rem;
-  letter-spacing: 2px;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
 }
 
 
@@ -57,27 +70,28 @@ nav {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: #0d9488;
+  background-color: var(--brand);
   padding: 12px;
   text-align: center;
 }
+
 
 nav ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
-}
-
-nav li {
-  display: inline-block;
-  margin: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 nav a:link,
 nav a:visited {
+  transition: background-color 0.3s ease;
   display: block;
   background-color: white;
-  color: #115e59;
+  color: var(--dark);
   text-decoration: none;
   font-weight: bold;
   padding: 10px 20px;
@@ -86,7 +100,7 @@ nav a:visited {
 
 nav a:hover,
 nav a:focus {
-  background-color: #0f3d3a;
+  background-color: var(--deep);
   color: white;
 }
 
@@ -94,7 +108,7 @@ nav a:focus {
 main {
   max-width: 900px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 16px;
   text-align: center;
 }
 
@@ -104,7 +118,7 @@ img {
 }
 
 main > img {
-  border-radius: 12px;
+  border-radius: var(--radius);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
@@ -124,20 +138,25 @@ section ol {
   display: none;
 }
 
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
 .product {
-  display: inline-block;
-  vertical-align: top;
-  width: 230px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
   background-color: white;
-  border: 1px solid #7cc9bf;
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   padding: 12px;
-  margin: 10px;
 }
 
 .product:hover {
-  border-color: #115e59;
+  border-color: var(--dark);
+  transform: translateY(-4px);
 }
 
 .product img {
@@ -151,13 +170,14 @@ section ol {
 }
 
 .price {
-  color: #115e59;
+  color: var(--dark);
   font-weight: bold;
 }
 
 
 button {
-  background-color: #e8920a;
+  transition: background-color 0.3s ease;
+  background-color: var(--accent);
   color: #222222;
   font-size: 0.9rem;
   font-weight: bold;
@@ -168,7 +188,7 @@ button {
 
 button:hover,
 button:focus {
-  background-color: #c97a06;
+  background-color: var(--accent-dark);
   cursor: pointer;
 }
 
@@ -192,11 +212,11 @@ caption {
 th,
 td {
   padding: 12px;
-  border-bottom: 1px solid #7cc9bf;
+  border-bottom: 1px solid var(--border);
 }
 
 th {
-  background-color: #115e59;
+  background-color: var(--dark);
   color: white;
 }
 
@@ -208,7 +228,7 @@ tr:hover {
   background-color: #d6efea;
 }
 
-/* ===== Forms ===== */
+
 form {
   margin-bottom: 30px;
 }
@@ -227,18 +247,18 @@ textarea {
   padding: 10px;
   font-size: 1rem;
   font-family: inherit;
-  border: 1px solid #7cc9bf;
+  border: 1px solid var(--border);
   border-radius: 6px;
 }
 
 input:focus,
 textarea:focus {
-  outline: 3px solid #0d9488;
+  outline: 3px solid var(--brand);
 }
 
 
 footer {
-  background-color: #115e59;
+  background-color: var(--dark);
   color: white;
   text-align: center;
   padding: 16px;
@@ -247,7 +267,7 @@ footer {
 
 footer a:link,
 footer a:visited {
-  color: #c8ece6;
+  color: var(--light);
 }
 
 footer a:hover,
@@ -258,7 +278,7 @@ footer a:focus {
 
 footer a[href="./next.html"] {
   display: inline-block;
-  background-color: #e8920a;
+  background-color: var(--accent);
   color: #222222;
   font-size: 1.2rem;
   font-weight: bold;
@@ -269,6 +289,35 @@ footer a[href="./next.html"] {
 
 footer a[href="./next.html"]:hover,
 footer a[href="./next.html"]:focus {
-  background-color: #c97a06;
+  background-color: var(--accent-dark);
   color: #222222;
+}
+
+
+@media (min-width: 600px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  main {
+    padding: 24px;
+  }
+
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
